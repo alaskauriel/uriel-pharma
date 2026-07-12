@@ -1,7 +1,7 @@
 import "server-only";
 
 import { prisma } from "@/lib/prisma";
-import type { ProdutoFormData } from "../../modules/produtos/schema";
+import type { ProdutoFormData } from "./schema";
 
 type CriarProdutoParams = ProdutoFormData & {
   empresaId: string;

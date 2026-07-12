@@ -79,13 +79,14 @@ model Lote {
   id String @id @default(cuid())
 
   numero String
-
   validade DateTime
-
   quantidade Int
 
   produtoId String
-  produto   Produto @relation(fields: [produtoId], references: [id])
+  produto Produto @relation(fields: [produtoId], references: [id], onDelete: Cascade)
 
   createdAt DateTime @default(now())
+
+  @@index([produtoId])
 }
+
