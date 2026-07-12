@@ -8,6 +8,7 @@ import {
   buscarLotePorNumero,
   buscarProdutoDaEmpresa,
   criarLoteNoBanco,
+  excluirLoteNoBanco,
 } from "./repository";
 
 type CadastrarLoteParams = {
@@ -21,6 +22,12 @@ type AtualizarLoteParams = {
   loteId: string;
   empresaId: string;
   dados: LoteFormData;
+};
+
+type ExcluirLoteParams = {
+  produtoId: string;
+  loteId: string;
+  empresaId: string;
 };
 
 export async function cadastrarLoteNoProduto({
@@ -102,4 +109,26 @@ export async function atualizarLoteDoProduto({
     validade,
     quantidade: dados.quantidade,
   });
+}
+
+export async function excluirLoteDoProduto({
+  produtoId,
+  loteId,
+  empresaId,
+}: ExcluirLoteParams) {
+  const lote = await buscarLoteDaEmpresa(
+    loteId,
+    produtoId,
+    empresaId,
+  );
+
+  if (!lote) {
+    throw new Error(
+      "Lote não encontrado ou não pertence à sua empresa.",
+    );
+  }
+
+  await excluirLoteNoBanco(loteId);
+
+  return lote;
 }

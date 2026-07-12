@@ -13,7 +13,9 @@ import {
 import {
   atualizarLoteDoProduto,
   cadastrarLoteNoProduto,
+  excluirLoteDoProduto,
 } from "./service";
+import type { LoteDeleteResult } from "./types";
 
 async function buscarUsuarioDaSessao() {
   const sessao = await auth();
@@ -32,6 +34,15 @@ async function buscarUsuarioDaSessao() {
       deletedAt: true,
     },
   });
+}
+
+function revalidarPaginasDeEstoque(produtoId: string) {
+  revalidatePath("/dashboard");
+  revalidatePath("/dashboard/produtos");
+  revalidatePath(`/dashboard/produtos/${produtoId}`);
+  revalidatePath(
+    `/dashboard/produtos/${produtoId}/lotes`,
+  );
 }
 
 export async function cadastrarLote(
@@ -81,11 +92,7 @@ export async function cadastrarLote(
     };
   }
 
-  revalidatePath("/dashboard");
-  revalidatePath("/dashboard/produtos");
-  revalidatePath(
-    `/dashboard/produtos/${produtoId}/lotes`,
-  );
+  revalidarPaginasDeEstoque(produtoId);
 
   redirect(`/dashboard/produtos/${produtoId}/lotes`);
 }
@@ -139,11 +146,47 @@ export async function atualizarLote(
     };
   }
 
-  revalidatePath("/dashboard");
-  revalidatePath("/dashboard/produtos");
-  revalidatePath(
-    `/dashboard/produtos/${produtoId}/lotes`,
-  );
+  revalidarPaginasDeEstoque(produtoId);
 
   redirect(`/dashboard/produtos/${produtoId}/lotes`);
+}
+
+export async function excluirLote(
+  produtoId: string,
+  loteId: string,
+): Promise<LoteDeleteResult> {
+  const usuario = await buscarUsuarioDaSessao();
+
+  if (!usuario || !usuario.ativo || usuario.deletedAt) {
+    return {
+      sucesso: false,
+      mensagem:
+        "Sua sessão expirou ou você não possui permissão.",
+    };
+  }
+
+  try {
+    const loteExcluido = await excluirLoteDoProduto({
+      produtoId,
+      loteId,
+      empresaId: usuario.empresaId,
+    });
+
+    revalidarPaginasDeEstoque(produtoId);
+
+    return {
+      sucesso: true,
+      mensagem: `O lote ${loteExcluido.numero} foi excluído.`,
+    };
+  } catch (erro) {
+    console.error("Erro ao excluir lote:", erro);
+
+    return {
+      sucesso: false,
+      mensagem:
+        erro instanceof Error
+          ? erro.message
+          : "Não foi possível excluir o lote.",
+    };
+  }
 }

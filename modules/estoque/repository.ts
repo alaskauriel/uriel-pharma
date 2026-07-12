@@ -110,3 +110,11 @@ export async function atualizarLoteNoBanco({
     },
   });
 }
+
+export async function excluirLoteNoBanco(loteId: string) {
+  return prisma.lote.delete({
+    where: {
+      id: loteId,
+    },
+  });
+}

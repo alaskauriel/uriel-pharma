@@ -3,6 +3,7 @@ import { notFound, redirect } from "next/navigation";
 import { Pencil, Plus } from "lucide-react";
 
 import { auth } from "@/auth";
+import { LoteDeleteButton } from "@/components/lotes/lote-delete-button";
 import { prisma } from "@/lib/prisma";
 
 type LotesPageProps = {
@@ -140,7 +141,8 @@ export default async function LotesPage({
           </h2>
 
           <p className="mt-1 text-sm text-slate-500">
-            Consulte e edite os lotes vinculados ao produto.
+            Consulte, edite ou exclua os lotes vinculados ao
+            produto.
           </p>
         </div>
 
@@ -199,14 +201,23 @@ export default async function LotesPage({
                       {lote.quantidade}
                     </td>
 
-                    <td className="px-6 py-4 text-right">
-                      <Link
-                        href={`/dashboard/produtos/${produto.id}/lotes/${lote.id}/editar`}
-                        className="inline-flex h-8 items-center gap-2 rounded-md border px-3 text-sm font-medium text-slate-700 transition hover:bg-slate-100"
-                      >
-                        <Pencil className="h-4 w-4" />
-                        Editar
-                      </Link>
+                    <td className="px-6 py-4">
+                      <div className="flex justify-end gap-2">
+                        <Link
+                          href={`/dashboard/produtos/${produto.id}/lotes/${lote.id}/editar`}
+                          className="inline-flex h-8 items-center gap-2 rounded-md border px-3 text-sm font-medium text-slate-700 transition hover:bg-slate-100"
+                        >
+                          <Pencil className="h-4 w-4" />
+                          Editar
+                        </Link>
+
+                        <LoteDeleteButton
+                          produtoId={produto.id}
+                          loteId={lote.id}
+                          numeroLote={lote.numero}
+                          quantidade={lote.quantidade}
+                        />
+                      </div>
                     </td>
                   </tr>
                 ))}
