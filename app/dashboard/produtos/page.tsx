@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { Pencil, Plus, Search } from "lucide-react";
+import { redirect } from "next/navigation";
+import { Boxes, Pencil, Plus, Search } from "lucide-react";
 
-import { prisma } from "@/lib/prisma";
-import { Button } from "@/components/ui/button";
+import { auth } from "@/auth";
 import { Input } from "@/components/ui/input";
 import {
   Table,
@@ -12,11 +12,39 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { prisma } from "@/lib/prisma";
 
 export default async function ProdutosPage() {
+  const sessao = await auth();
+
+  if (!sessao?.user?.email) {
+    redirect("/login");
+  }
+
+  const usuario = await prisma.usuario.findUnique({
+    where: {
+      email: sessao.user.email,
+    },
+    select: {
+      empresaId: true,
+    },
+  });
+
+  if (!usuario) {
+    redirect("/login");
+  }
+
   const produtos = await prisma.produto.findMany({
+    where: {
+      empresaId: usuario.empresaId,
+    },
     include: {
       categoria: true,
+      lotes: {
+        select: {
+          quantidade: true,
+        },
+      },
     },
     orderBy: {
       nome: "asc",
@@ -32,20 +60,17 @@ export default async function ProdutosPage() {
           </h2>
 
           <p className="mt-1 text-slate-500">
-            Gerencie os produtos cadastrados na drogaria.
+            Gerencie produtos, preços, lotes e estoque da drogaria.
           </p>
         </div>
 
-        <Button
-  nativeButton={false}
-  render={
-    <Link href="/dashboard/produtos/novo">
-      <Plus className="h-4 w-4" />
-      Novo produto
-    </Link>
-  }
-/>
-
+        <Link
+          href="/dashboard/produtos/novo"
+          className="inline-flex h-9 items-center justify-center gap-2 rounded-lg bg-slate-950 px-4 text-sm font-medium text-white transition hover:bg-slate-800"
+        >
+          <Plus className="h-4 w-4" />
+          Novo produto
+        </Link>
       </div>
 
       <div className="overflow-hidden rounded-2xl border bg-white shadow-sm">
@@ -83,37 +108,65 @@ export default async function ProdutosPage() {
                 </TableCell>
               </TableRow>
             ) : (
-              produtos.map((produto) => (
-                <TableRow key={produto.id}>
-                  <TableCell className="font-medium">
-                    {produto.nome}
-                  </TableCell>
+              produtos.map((produto) => {
+                const estoqueTotal = produto.lotes.reduce(
+                  (total, lote) => total + lote.quantidade,
+                  0,
+                );
 
-                  <TableCell>
-                    {produto.codigoBarras ?? "Não informado"}
-                  </TableCell>
+                return (
+                  <TableRow key={produto.id}>
+                    <TableCell className="font-medium">
+                      {produto.nome}
+                    </TableCell>
 
-                  <TableCell>{produto.categoria.nome}</TableCell>
+                    <TableCell>
+                      {produto.codigoBarras ?? "Não informado"}
+                    </TableCell>
 
-                  <TableCell>{produto.estoque}</TableCell>
+                    <TableCell>{produto.categoria.nome}</TableCell>
 
-                  <TableCell>
-                    {Number(produto.precoVenda).toLocaleString("pt-BR", {
-                      style: "currency",
-                      currency: "BRL",
-                    })}
-                  </TableCell>
-                  <TableCell className="text-right">
-  <Link
-    href={`/dashboard/produtos/${produto.id}`}
-    className="inline-flex items-center gap-2 rounded-md border px-3 py-2 text-sm hover:bg-slate-100"
-  >
-    <Pencil className="h-4 w-4" />
-    Editar
-  </Link>
-</TableCell>
-                </TableRow>
-              ))
+                    <TableCell>
+                      <span
+                        className={
+                          estoqueTotal === 0
+                            ? "font-semibold text-red-600"
+                            : "text-slate-900"
+                        }
+                      >
+                        {estoqueTotal}
+                      </span>
+                    </TableCell>
+
+                    <TableCell>
+                      {Number(produto.precoVenda).toLocaleString("pt-BR", {
+                        style: "currency",
+                        currency: "BRL",
+                      })}
+                    </TableCell>
+
+                    <TableCell className="text-right">
+                      <div className="flex justify-end gap-2">
+                        <Link
+                          href={`/dashboard/produtos/${produto.id}/lotes`}
+                          className="inline-flex h-8 items-center gap-2 rounded-md border px-3 text-sm font-medium transition hover:bg-slate-100"
+                        >
+                          <Boxes className="h-4 w-4" />
+                          Lotes
+                        </Link>
+
+                        <Link
+                          href={`/dashboard/produtos/${produto.id}`}
+                          className="inline-flex h-8 items-center gap-2 rounded-md border px-3 text-sm font-medium transition hover:bg-slate-100"
+                        >
+                          <Pencil className="h-4 w-4" />
+                          Editar
+                        </Link>
+                      </div>
+                    </TableCell>
+                  </TableRow>
+                );
+              })
             )}
           </TableBody>
         </Table>
