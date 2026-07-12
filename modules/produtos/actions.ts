@@ -9,8 +9,8 @@ import { prisma } from "@/lib/prisma";
 import {
   produtoSchema,
   type ProdutoActionState,
-} from "../../modules/produtos/schema";
-import { criarProduto } from "./produto-service";
+} from "./schema";
+import { criarProduto } from "./service";
 
 export async function cadastrarProduto(
   _estadoAnterior: ProdutoActionState,

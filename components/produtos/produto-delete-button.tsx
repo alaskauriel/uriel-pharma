@@ -3,7 +3,7 @@
 import { Trash2 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { excluirProduto } from "./produto-actions";
+import { excluirProduto } from "@/modules/produtos/actions";
 
 type ProdutoDeleteButtonProps = {
   produtoId: string;

@@ -10,7 +10,7 @@ import { Label } from "@/components/ui/label";
 import {
   atualizarProduto,
   cadastrarProduto,
-} from "./produto-actions";
+} from "@/modules/produtos/actions";
 import type { ProdutoActionState } from "../../modules/produtos/schema";
 
 type ProdutoInicial = {
