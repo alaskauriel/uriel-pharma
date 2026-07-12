@@ -10,19 +10,42 @@ import {
   loteSchema,
   type LoteActionState,
 } from "./schema";
-import { cadastrarLoteNoProduto } from "./service";
+import {
+  atualizarLoteDoProduto,
+  cadastrarLoteNoProduto,
+} from "./service";
+
+async function buscarUsuarioDaSessao() {
+  const sessao = await auth();
+
+  if (!sessao?.user?.email) {
+    return null;
+  }
+
+  return prisma.usuario.findUnique({
+    where: {
+      email: sessao.user.email,
+    },
+    select: {
+      empresaId: true,
+      ativo: true,
+      deletedAt: true,
+    },
+  });
+}
 
 export async function cadastrarLote(
   produtoId: string,
   _estadoAnterior: LoteActionState,
   formData: FormData,
 ): Promise<LoteActionState> {
-  const sessao = await auth();
+  const usuario = await buscarUsuarioDaSessao();
 
-  if (!sessao?.user?.email) {
+  if (!usuario || !usuario.ativo || usuario.deletedAt) {
     return {
       sucesso: false,
-      mensagem: "Sua sessão expirou. Entre novamente.",
+      mensagem:
+        "Sua sessão expirou ou você não possui permissão.",
     };
   }
 
@@ -37,25 +60,6 @@ export async function cadastrarLote(
       sucesso: false,
       mensagem: "Revise os campos destacados.",
       erros: validacao.error.flatten().fieldErrors,
-    };
-  }
-
-  const usuario = await prisma.usuario.findUnique({
-    where: {
-      email: sessao.user.email,
-    },
-    select: {
-      empresaId: true,
-      ativo: true,
-      deletedAt: true,
-    },
-  });
-
-  if (!usuario || !usuario.ativo || usuario.deletedAt) {
-    return {
-      sucesso: false,
-      mensagem:
-        "Usuário sem permissão para cadastrar lotes.",
     };
   }
 
@@ -74,6 +78,64 @@ export async function cadastrarLote(
         erro instanceof Error
           ? erro.message
           : "Não foi possível cadastrar o lote.",
+    };
+  }
+
+  revalidatePath("/dashboard");
+  revalidatePath("/dashboard/produtos");
+  revalidatePath(
+    `/dashboard/produtos/${produtoId}/lotes`,
+  );
+
+  redirect(`/dashboard/produtos/${produtoId}/lotes`);
+}
+
+export async function atualizarLote(
+  produtoId: string,
+  loteId: string,
+  _estadoAnterior: LoteActionState,
+  formData: FormData,
+): Promise<LoteActionState> {
+  const usuario = await buscarUsuarioDaSessao();
+
+  if (!usuario || !usuario.ativo || usuario.deletedAt) {
+    return {
+      sucesso: false,
+      mensagem:
+        "Sua sessão expirou ou você não possui permissão.",
+    };
+  }
+
+  const validacao = loteSchema.safeParse({
+    numero: formData.get("numero"),
+    validade: formData.get("validade"),
+    quantidade: formData.get("quantidade"),
+  });
+
+  if (!validacao.success) {
+    return {
+      sucesso: false,
+      mensagem: "Revise os campos destacados.",
+      erros: validacao.error.flatten().fieldErrors,
+    };
+  }
+
+  try {
+    await atualizarLoteDoProduto({
+      produtoId,
+      loteId,
+      empresaId: usuario.empresaId,
+      dados: validacao.data,
+    });
+  } catch (erro) {
+    console.error("Erro ao atualizar lote:", erro);
+
+    return {
+      sucesso: false,
+      mensagem:
+        erro instanceof Error
+          ? erro.message
+          : "Não foi possível atualizar o lote.",
     };
   }
 

@@ -1,7 +1,16 @@
+import "server-only";
+
 import { prisma } from "@/lib/prisma";
 
 type CriarLoteRepositoryParams = {
   produtoId: string;
+  numero: string;
+  validade: Date;
+  quantidade: number;
+};
+
+type AtualizarLoteRepositoryParams = {
+  loteId: string;
   numero: string;
   validade: Date;
   quantidade: number;
@@ -23,14 +32,44 @@ export async function buscarProdutoDaEmpresa(
   });
 }
 
+export async function buscarLoteDaEmpresa(
+  loteId: string,
+  produtoId: string,
+  empresaId: string,
+) {
+  return prisma.lote.findFirst({
+    where: {
+      id: loteId,
+      produtoId,
+      produto: {
+        empresaId,
+      },
+    },
+    select: {
+      id: true,
+      numero: true,
+      validade: true,
+      quantidade: true,
+    },
+  });
+}
+
 export async function buscarLotePorNumero(
   produtoId: string,
   numero: string,
+  ignorarLoteId?: string,
 ) {
   return prisma.lote.findFirst({
     where: {
       produtoId,
       numero,
+      ...(ignorarLoteId
+        ? {
+            NOT: {
+              id: ignorarLoteId,
+            },
+          }
+        : {}),
     },
     select: {
       id: true,
@@ -47,6 +86,24 @@ export async function criarLoteNoBanco({
   return prisma.lote.create({
     data: {
       produtoId,
+      numero,
+      validade,
+      quantidade,
+    },
+  });
+}
+
+export async function atualizarLoteNoBanco({
+  loteId,
+  numero,
+  validade,
+  quantidade,
+}: AtualizarLoteRepositoryParams) {
+  return prisma.lote.update({
+    where: {
+      id: loteId,
+    },
+    data: {
       numero,
       validade,
       quantidade,
