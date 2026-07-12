@@ -1,0 +1,91 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Empresa {
+  id        String   @id @default(cuid())
+  nome      String
+  cnpj      String   @unique
+  telefone  String?
+  email     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  usuarios Usuario[]
+  produtos Produto[]
+}
+
+enum PerfilUsuario {
+  ADMIN
+  GERENTE
+  CAIXA
+  ESTOQUISTA
+}
+
+model Usuario {
+  id     String        @id @default(cuid())
+  nome   String
+  email  String        @unique
+  senha  String
+  perfil PerfilUsuario @default(CAIXA)
+  ativo  Boolean       @default(true)
+
+  empresaId String
+  empresa   Empresa @relation(fields: [empresaId], references: [id])
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+}
+
+model Categoria {
+  id   String @id @default(cuid())
+  nome String @unique
+
+  produtos Produto[]
+
+  createdAt DateTime @default(now())
+}
+
+model Produto {
+  id String @id @default(cuid())
+
+  nome         String
+  codigoBarras String? @unique
+
+  precoCompra Decimal
+  precoVenda  Decimal
+
+  estoque Int @default(0)
+
+  categoriaId String
+  categoria   Categoria @relation(fields: [categoriaId], references: [id])
+
+  empresaId String
+  empresa   Empresa @relation(fields: [empresaId], references: [id])
+
+  lotes Lote[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Lote {
+  id String @id @default(cuid())
+
+  numero String
+
+  validade DateTime
+
+  quantidade Int
+
+  produtoId String
+  produto   Produto @relation(fields: [produtoId], references: [id])
+
+  createdAt DateTime @default(now())
+}
