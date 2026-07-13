@@ -16,8 +16,9 @@ model Empresa {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  usuarios Usuario[]
-  produtos Produto[]
+  usuarios             Usuario[]
+  produtos             Produto[]
+  movimentacoesEstoque MovimentacaoEstoque[]
 }
 
 enum PerfilUsuario {
@@ -37,6 +38,8 @@ model Usuario {
 
   empresaId String
   empresa   Empresa @relation(fields: [empresaId], references: [id])
+
+  movimentacoesEstoque MovimentacaoEstoque[]
 
   createdAt DateTime  @default(now())
   updatedAt DateTime  @updatedAt
@@ -69,7 +72,8 @@ model Produto {
   empresaId String
   empresa   Empresa @relation(fields: [empresaId], references: [id])
 
-  lotes Lote[]
+  lotes                Lote[]
+  movimentacoesEstoque MovimentacaoEstoque[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -78,15 +82,66 @@ model Produto {
 model Lote {
   id String @id @default(cuid())
 
-  numero String
-  validade DateTime
+  numero     String
+  validade   DateTime
   quantidade Int
 
   produtoId String
-  produto Produto @relation(fields: [produtoId], references: [id], onDelete: Cascade)
+  produto   Produto @relation(fields: [produtoId], references: [id], onDelete: Cascade)
+
+  movimentacoesEstoque MovimentacaoEstoque[]
 
   createdAt DateTime @default(now())
 
   @@index([produtoId])
 }
 
+enum TipoMovimentacaoEstoque {
+  ENTRADA
+  SAIDA
+  AJUSTE_POSITIVO
+  AJUSTE_NEGATIVO
+}
+
+enum OrigemMovimentacaoEstoque {
+  SALDO_INICIAL
+  CADASTRO_LOTE
+  EDICAO_LOTE
+  EXCLUSAO_LOTE
+  COMPRA
+  VENDA
+  INVENTARIO
+  AJUSTE_MANUAL
+}
+
+model MovimentacaoEstoque {
+  id String @id @default(cuid())
+
+  tipo   TipoMovimentacaoEstoque
+  origem OrigemMovimentacaoEstoque
+
+  quantidade     Int
+  saldoAnterior  Int
+  saldoPosterior Int
+
+  observacao String?
+
+  empresaId String
+  empresa   Empresa @relation(fields: [empresaId], references: [id], onDelete: Restrict)
+
+  produtoId String
+  produto   Produto @relation(fields: [produtoId], references: [id], onDelete: Restrict)
+
+  loteId String?
+  lote   Lote?   @relation(fields: [loteId], references: [id], onDelete: SetNull)
+
+  usuarioId String?
+  usuario   Usuario? @relation(fields: [usuarioId], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+
+  @@index([empresaId, createdAt])
+  @@index([produtoId, createdAt])
+  @@index([loteId, createdAt])
+  @@index([usuarioId, createdAt])
+}

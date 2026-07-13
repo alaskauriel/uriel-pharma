@@ -42,3 +42,8 @@ export type Produto = Prisma.ProdutoModel
  * 
  */
 export type Lote = Prisma.LoteModel
+/**
+ * Model MovimentacaoEstoque
+ * 
+ */
+export type MovimentacaoEstoque = Prisma.MovimentacaoEstoqueModel

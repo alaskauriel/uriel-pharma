@@ -29,6 +29,7 @@ async function buscarUsuarioDaSessao() {
       email: sessao.user.email,
     },
     select: {
+      id: true,
       empresaId: true,
       ativo: true,
       deletedAt: true,
@@ -78,6 +79,7 @@ export async function cadastrarLote(
     await cadastrarLoteNoProduto({
       produtoId,
       empresaId: usuario.empresaId,
+      usuarioId: usuario.id,
       dados: validacao.data,
     });
   } catch (erro) {
@@ -132,6 +134,7 @@ export async function atualizarLote(
       produtoId,
       loteId,
       empresaId: usuario.empresaId,
+      usuarioId: usuario.id,
       dados: validacao.data,
     });
   } catch (erro) {
@@ -170,6 +173,7 @@ export async function excluirLote(
       produtoId,
       loteId,
       empresaId: usuario.empresaId,
+      usuarioId: usuario.id,
     });
 
     revalidarPaginasDeEstoque(produtoId);

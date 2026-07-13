@@ -17,3 +17,27 @@ export const PerfilUsuario = {
 } as const
 
 export type PerfilUsuario = (typeof PerfilUsuario)[keyof typeof PerfilUsuario]
+
+
+export const TipoMovimentacaoEstoque = {
+  ENTRADA: 'ENTRADA',
+  SAIDA: 'SAIDA',
+  AJUSTE_POSITIVO: 'AJUSTE_POSITIVO',
+  AJUSTE_NEGATIVO: 'AJUSTE_NEGATIVO'
+} as const
+
+export type TipoMovimentacaoEstoque = (typeof TipoMovimentacaoEstoque)[keyof typeof TipoMovimentacaoEstoque]
+
+
+export const OrigemMovimentacaoEstoque = {
+  SALDO_INICIAL: 'SALDO_INICIAL',
+  CADASTRO_LOTE: 'CADASTRO_LOTE',
+  EDICAO_LOTE: 'EDICAO_LOTE',
+  EXCLUSAO_LOTE: 'EXCLUSAO_LOTE',
+  COMPRA: 'COMPRA',
+  VENDA: 'VENDA',
+  INVENTARIO: 'INVENTARIO',
+  AJUSTE_MANUAL: 'AJUSTE_MANUAL'
+} as const
+
+export type OrigemMovimentacaoEstoque = (typeof OrigemMovimentacaoEstoque)[keyof typeof OrigemMovimentacaoEstoque]

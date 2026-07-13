@@ -388,7 +388,8 @@ export const ModelName = {
   Usuario: 'Usuario',
   Categoria: 'Categoria',
   Produto: 'Produto',
-  Lote: 'Lote'
+  Lote: 'Lote',
+  MovimentacaoEstoque: 'MovimentacaoEstoque'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -404,7 +405,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "empresa" | "usuario" | "categoria" | "produto" | "lote"
+    modelProps: "empresa" | "usuario" | "categoria" | "produto" | "lote" | "movimentacaoEstoque"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -778,6 +779,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    MovimentacaoEstoque: {
+      payload: Prisma.$MovimentacaoEstoquePayload<ExtArgs>
+      fields: Prisma.MovimentacaoEstoqueFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MovimentacaoEstoqueFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MovimentacaoEstoquePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MovimentacaoEstoqueFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MovimentacaoEstoquePayload>
+        }
+        findFirst: {
+          args: Prisma.MovimentacaoEstoqueFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MovimentacaoEstoquePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MovimentacaoEstoqueFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MovimentacaoEstoquePayload>
+        }
+        findMany: {
+          args: Prisma.MovimentacaoEstoqueFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MovimentacaoEstoquePayload>[]
+        }
+        create: {
+          args: Prisma.MovimentacaoEstoqueCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MovimentacaoEstoquePayload>
+        }
+        createMany: {
+          args: Prisma.MovimentacaoEstoqueCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.MovimentacaoEstoqueCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MovimentacaoEstoquePayload>[]
+        }
+        delete: {
+          args: Prisma.MovimentacaoEstoqueDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MovimentacaoEstoquePayload>
+        }
+        update: {
+          args: Prisma.MovimentacaoEstoqueUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MovimentacaoEstoquePayload>
+        }
+        deleteMany: {
+          args: Prisma.MovimentacaoEstoqueDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MovimentacaoEstoqueUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.MovimentacaoEstoqueUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MovimentacaoEstoquePayload>[]
+        }
+        upsert: {
+          args: Prisma.MovimentacaoEstoqueUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MovimentacaoEstoquePayload>
+        }
+        aggregate: {
+          args: Prisma.MovimentacaoEstoqueAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMovimentacaoEstoque>
+        }
+        groupBy: {
+          args: Prisma.MovimentacaoEstoqueGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MovimentacaoEstoqueGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MovimentacaoEstoqueCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MovimentacaoEstoqueCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -881,6 +956,24 @@ export const LoteScalarFieldEnum = {
 } as const
 
 export type LoteScalarFieldEnum = (typeof LoteScalarFieldEnum)[keyof typeof LoteScalarFieldEnum]
+
+
+export const MovimentacaoEstoqueScalarFieldEnum = {
+  id: 'id',
+  tipo: 'tipo',
+  origem: 'origem',
+  quantidade: 'quantidade',
+  saldoAnterior: 'saldoAnterior',
+  saldoPosterior: 'saldoPosterior',
+  observacao: 'observacao',
+  empresaId: 'empresaId',
+  produtoId: 'produtoId',
+  loteId: 'loteId',
+  usuarioId: 'usuarioId',
+  createdAt: 'createdAt'
+} as const
+
+export type MovimentacaoEstoqueScalarFieldEnum = (typeof MovimentacaoEstoqueScalarFieldEnum)[keyof typeof MovimentacaoEstoqueScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -987,6 +1080,34 @@ export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'In
  * Reference to a field of type 'Int[]'
  */
 export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
+    
+
+
+/**
+ * Reference to a field of type 'TipoMovimentacaoEstoque'
+ */
+export type EnumTipoMovimentacaoEstoqueFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TipoMovimentacaoEstoque'>
+    
+
+
+/**
+ * Reference to a field of type 'TipoMovimentacaoEstoque[]'
+ */
+export type ListEnumTipoMovimentacaoEstoqueFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TipoMovimentacaoEstoque[]'>
+    
+
+
+/**
+ * Reference to a field of type 'OrigemMovimentacaoEstoque'
+ */
+export type EnumOrigemMovimentacaoEstoqueFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OrigemMovimentacaoEstoque'>
+    
+
+
+/**
+ * Reference to a field of type 'OrigemMovimentacaoEstoque[]'
+ */
+export type ListEnumOrigemMovimentacaoEstoqueFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OrigemMovimentacaoEstoque[]'>
     
 
 
@@ -1118,6 +1239,7 @@ export type GlobalOmitConfig = {
   categoria?: Prisma.CategoriaOmit
   produto?: Prisma.ProdutoOmit
   lote?: Prisma.LoteOmit
+  movimentacaoEstoque?: Prisma.MovimentacaoEstoqueOmit
 }
 
 /* Types for Logging */

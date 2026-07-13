@@ -55,7 +55,8 @@ export const ModelName = {
   Usuario: 'Usuario',
   Categoria: 'Categoria',
   Produto: 'Produto',
-  Lote: 'Lote'
+  Lote: 'Lote',
+  MovimentacaoEstoque: 'MovimentacaoEstoque'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -138,6 +139,24 @@ export const LoteScalarFieldEnum = {
 } as const
 
 export type LoteScalarFieldEnum = (typeof LoteScalarFieldEnum)[keyof typeof LoteScalarFieldEnum]
+
+
+export const MovimentacaoEstoqueScalarFieldEnum = {
+  id: 'id',
+  tipo: 'tipo',
+  origem: 'origem',
+  quantidade: 'quantidade',
+  saldoAnterior: 'saldoAnterior',
+  saldoPosterior: 'saldoPosterior',
+  observacao: 'observacao',
+  empresaId: 'empresaId',
+  produtoId: 'produtoId',
+  loteId: 'loteId',
+  usuarioId: 'usuarioId',
+  createdAt: 'createdAt'
+} as const
+
+export type MovimentacaoEstoqueScalarFieldEnum = (typeof MovimentacaoEstoqueScalarFieldEnum)[keyof typeof MovimentacaoEstoqueScalarFieldEnum]
 
 
 export const SortOrder = {

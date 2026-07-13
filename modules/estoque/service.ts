@@ -3,17 +3,15 @@ import "server-only";
 import type { LoteFormData } from "./schema";
 
 import {
-  atualizarLoteNoBanco,
-  buscarLoteDaEmpresa,
-  buscarLotePorNumero,
-  buscarProdutoDaEmpresa,
-  criarLoteNoBanco,
-  excluirLoteNoBanco,
+  atualizarLoteComMovimentacao,
+  criarLoteComMovimentacao,
+  excluirLoteComMovimentacao,
 } from "./repository";
 
 type CadastrarLoteParams = {
   produtoId: string;
   empresaId: string;
+  usuarioId: string;
   dados: LoteFormData;
 };
 
@@ -21,6 +19,7 @@ type AtualizarLoteParams = {
   produtoId: string;
   loteId: string;
   empresaId: string;
+  usuarioId: string;
   dados: LoteFormData;
 };
 
@@ -28,43 +27,25 @@ type ExcluirLoteParams = {
   produtoId: string;
   loteId: string;
   empresaId: string;
+  usuarioId: string;
 };
+
+function converterValidade(validade: string) {
+  return new Date(`${validade}T12:00:00.000Z`);
+}
 
 export async function cadastrarLoteNoProduto({
   produtoId,
   empresaId,
+  usuarioId,
   dados,
 }: CadastrarLoteParams) {
-  const produto = await buscarProdutoDaEmpresa(
+  return criarLoteComMovimentacao({
     produtoId,
     empresaId,
-  );
-
-  if (!produto) {
-    throw new Error(
-      "Produto não encontrado ou não pertence à sua empresa.",
-    );
-  }
-
-  const loteExistente = await buscarLotePorNumero(
-    produtoId,
-    dados.numero,
-  );
-
-  if (loteExistente) {
-    throw new Error(
-      "Já existe um lote com esse número para este produto.",
-    );
-  }
-
-  const validade = new Date(
-    `${dados.validade}T12:00:00.000Z`,
-  );
-
-  return criarLoteNoBanco({
-    produtoId,
+    usuarioId,
     numero: dados.numero,
-    validade,
+    validade: converterValidade(dados.validade),
     quantidade: dados.quantidade,
   });
 }
@@ -73,40 +54,16 @@ export async function atualizarLoteDoProduto({
   produtoId,
   loteId,
   empresaId,
+  usuarioId,
   dados,
 }: AtualizarLoteParams) {
-  const lote = await buscarLoteDaEmpresa(
-    loteId,
+  return atualizarLoteComMovimentacao({
     produtoId,
+    loteId,
     empresaId,
-  );
-
-  if (!lote) {
-    throw new Error(
-      "Lote não encontrado ou não pertence à sua empresa.",
-    );
-  }
-
-  const loteComMesmoNumero = await buscarLotePorNumero(
-    produtoId,
-    dados.numero,
-    loteId,
-  );
-
-  if (loteComMesmoNumero) {
-    throw new Error(
-      "Já existe outro lote com esse número para este produto.",
-    );
-  }
-
-  const validade = new Date(
-    `${dados.validade}T12:00:00.000Z`,
-  );
-
-  return atualizarLoteNoBanco({
-    loteId,
+    usuarioId,
     numero: dados.numero,
-    validade,
+    validade: converterValidade(dados.validade),
     quantidade: dados.quantidade,
   });
 }
@@ -115,20 +72,12 @@ export async function excluirLoteDoProduto({
   produtoId,
   loteId,
   empresaId,
+  usuarioId,
 }: ExcluirLoteParams) {
-  const lote = await buscarLoteDaEmpresa(
-    loteId,
+  return excluirLoteComMovimentacao({
     produtoId,
+    loteId,
     empresaId,
-  );
-
-  if (!lote) {
-    throw new Error(
-      "Lote não encontrado ou não pertence à sua empresa.",
-    );
-  }
-
-  await excluirLoteNoBanco(loteId);
-
-  return lote;
+    usuarioId,
+  });
 }
