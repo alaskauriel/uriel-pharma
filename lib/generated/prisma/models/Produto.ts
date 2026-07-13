@@ -268,6 +268,7 @@ export type ProdutoWhereInput = {
   empresa?: Prisma.XOR<Prisma.EmpresaScalarRelationFilter, Prisma.EmpresaWhereInput>
   lotes?: Prisma.LoteListRelationFilter
   movimentacoesEstoque?: Prisma.MovimentacaoEstoqueListRelationFilter
+  itensCompra?: Prisma.CompraItemListRelationFilter
 }
 
 export type ProdutoOrderByWithRelationInput = {
@@ -285,6 +286,7 @@ export type ProdutoOrderByWithRelationInput = {
   empresa?: Prisma.EmpresaOrderByWithRelationInput
   lotes?: Prisma.LoteOrderByRelationAggregateInput
   movimentacoesEstoque?: Prisma.MovimentacaoEstoqueOrderByRelationAggregateInput
+  itensCompra?: Prisma.CompraItemOrderByRelationAggregateInput
 }
 
 export type ProdutoWhereUniqueInput = Prisma.AtLeast<{
@@ -305,6 +307,7 @@ export type ProdutoWhereUniqueInput = Prisma.AtLeast<{
   empresa?: Prisma.XOR<Prisma.EmpresaScalarRelationFilter, Prisma.EmpresaWhereInput>
   lotes?: Prisma.LoteListRelationFilter
   movimentacoesEstoque?: Prisma.MovimentacaoEstoqueListRelationFilter
+  itensCompra?: Prisma.CompraItemListRelationFilter
 }, "id" | "codigoBarras">
 
 export type ProdutoOrderByWithAggregationInput = {
@@ -354,6 +357,7 @@ export type ProdutoCreateInput = {
   empresa: Prisma.EmpresaCreateNestedOneWithoutProdutosInput
   lotes?: Prisma.LoteCreateNestedManyWithoutProdutoInput
   movimentacoesEstoque?: Prisma.MovimentacaoEstoqueCreateNestedManyWithoutProdutoInput
+  itensCompra?: Prisma.CompraItemCreateNestedManyWithoutProdutoInput
 }
 
 export type ProdutoUncheckedCreateInput = {
@@ -369,6 +373,7 @@ export type ProdutoUncheckedCreateInput = {
   updatedAt?: Date | string
   lotes?: Prisma.LoteUncheckedCreateNestedManyWithoutProdutoInput
   movimentacoesEstoque?: Prisma.MovimentacaoEstoqueUncheckedCreateNestedManyWithoutProdutoInput
+  itensCompra?: Prisma.CompraItemUncheckedCreateNestedManyWithoutProdutoInput
 }
 
 export type ProdutoUpdateInput = {
@@ -384,6 +389,7 @@ export type ProdutoUpdateInput = {
   empresa?: Prisma.EmpresaUpdateOneRequiredWithoutProdutosNestedInput
   lotes?: Prisma.LoteUpdateManyWithoutProdutoNestedInput
   movimentacoesEstoque?: Prisma.MovimentacaoEstoqueUpdateManyWithoutProdutoNestedInput
+  itensCompra?: Prisma.CompraItemUpdateManyWithoutProdutoNestedInput
 }
 
 export type ProdutoUncheckedUpdateInput = {
@@ -399,6 +405,7 @@ export type ProdutoUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lotes?: Prisma.LoteUncheckedUpdateManyWithoutProdutoNestedInput
   movimentacoesEstoque?: Prisma.MovimentacaoEstoqueUncheckedUpdateManyWithoutProdutoNestedInput
+  itensCompra?: Prisma.CompraItemUncheckedUpdateManyWithoutProdutoNestedInput
 }
 
 export type ProdutoCreateManyInput = {
@@ -632,6 +639,20 @@ export type ProdutoUpdateOneRequiredWithoutMovimentacoesEstoqueNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ProdutoUpdateToOneWithWhereWithoutMovimentacoesEstoqueInput, Prisma.ProdutoUpdateWithoutMovimentacoesEstoqueInput>, Prisma.ProdutoUncheckedUpdateWithoutMovimentacoesEstoqueInput>
 }
 
+export type ProdutoCreateNestedOneWithoutItensCompraInput = {
+  create?: Prisma.XOR<Prisma.ProdutoCreateWithoutItensCompraInput, Prisma.ProdutoUncheckedCreateWithoutItensCompraInput>
+  connectOrCreate?: Prisma.ProdutoCreateOrConnectWithoutItensCompraInput
+  connect?: Prisma.ProdutoWhereUniqueInput
+}
+
+export type ProdutoUpdateOneRequiredWithoutItensCompraNestedInput = {
+  create?: Prisma.XOR<Prisma.ProdutoCreateWithoutItensCompraInput, Prisma.ProdutoUncheckedCreateWithoutItensCompraInput>
+  connectOrCreate?: Prisma.ProdutoCreateOrConnectWithoutItensCompraInput
+  upsert?: Prisma.ProdutoUpsertWithoutItensCompraInput
+  connect?: Prisma.ProdutoWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProdutoUpdateToOneWithWhereWithoutItensCompraInput, Prisma.ProdutoUpdateWithoutItensCompraInput>, Prisma.ProdutoUncheckedUpdateWithoutItensCompraInput>
+}
+
 export type ProdutoCreateWithoutEmpresaInput = {
   id?: string
   nome: string
@@ -644,6 +665,7 @@ export type ProdutoCreateWithoutEmpresaInput = {
   categoria: Prisma.CategoriaCreateNestedOneWithoutProdutosInput
   lotes?: Prisma.LoteCreateNestedManyWithoutProdutoInput
   movimentacoesEstoque?: Prisma.MovimentacaoEstoqueCreateNestedManyWithoutProdutoInput
+  itensCompra?: Prisma.CompraItemCreateNestedManyWithoutProdutoInput
 }
 
 export type ProdutoUncheckedCreateWithoutEmpresaInput = {
@@ -658,6 +680,7 @@ export type ProdutoUncheckedCreateWithoutEmpresaInput = {
   updatedAt?: Date | string
   lotes?: Prisma.LoteUncheckedCreateNestedManyWithoutProdutoInput
   movimentacoesEstoque?: Prisma.MovimentacaoEstoqueUncheckedCreateNestedManyWithoutProdutoInput
+  itensCompra?: Prisma.CompraItemUncheckedCreateNestedManyWithoutProdutoInput
 }
 
 export type ProdutoCreateOrConnectWithoutEmpresaInput = {
@@ -714,6 +737,7 @@ export type ProdutoCreateWithoutCategoriaInput = {
   empresa: Prisma.EmpresaCreateNestedOneWithoutProdutosInput
   lotes?: Prisma.LoteCreateNestedManyWithoutProdutoInput
   movimentacoesEstoque?: Prisma.MovimentacaoEstoqueCreateNestedManyWithoutProdutoInput
+  itensCompra?: Prisma.CompraItemCreateNestedManyWithoutProdutoInput
 }
 
 export type ProdutoUncheckedCreateWithoutCategoriaInput = {
@@ -728,6 +752,7 @@ export type ProdutoUncheckedCreateWithoutCategoriaInput = {
   updatedAt?: Date | string
   lotes?: Prisma.LoteUncheckedCreateNestedManyWithoutProdutoInput
   movimentacoesEstoque?: Prisma.MovimentacaoEstoqueUncheckedCreateNestedManyWithoutProdutoInput
+  itensCompra?: Prisma.CompraItemUncheckedCreateNestedManyWithoutProdutoInput
 }
 
 export type ProdutoCreateOrConnectWithoutCategoriaInput = {
@@ -768,6 +793,7 @@ export type ProdutoCreateWithoutLotesInput = {
   categoria: Prisma.CategoriaCreateNestedOneWithoutProdutosInput
   empresa: Prisma.EmpresaCreateNestedOneWithoutProdutosInput
   movimentacoesEstoque?: Prisma.MovimentacaoEstoqueCreateNestedManyWithoutProdutoInput
+  itensCompra?: Prisma.CompraItemCreateNestedManyWithoutProdutoInput
 }
 
 export type ProdutoUncheckedCreateWithoutLotesInput = {
@@ -782,6 +808,7 @@ export type ProdutoUncheckedCreateWithoutLotesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   movimentacoesEstoque?: Prisma.MovimentacaoEstoqueUncheckedCreateNestedManyWithoutProdutoInput
+  itensCompra?: Prisma.CompraItemUncheckedCreateNestedManyWithoutProdutoInput
 }
 
 export type ProdutoCreateOrConnectWithoutLotesInput = {
@@ -812,6 +839,7 @@ export type ProdutoUpdateWithoutLotesInput = {
   categoria?: Prisma.CategoriaUpdateOneRequiredWithoutProdutosNestedInput
   empresa?: Prisma.EmpresaUpdateOneRequiredWithoutProdutosNestedInput
   movimentacoesEstoque?: Prisma.MovimentacaoEstoqueUpdateManyWithoutProdutoNestedInput
+  itensCompra?: Prisma.CompraItemUpdateManyWithoutProdutoNestedInput
 }
 
 export type ProdutoUncheckedUpdateWithoutLotesInput = {
@@ -826,6 +854,7 @@ export type ProdutoUncheckedUpdateWithoutLotesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   movimentacoesEstoque?: Prisma.MovimentacaoEstoqueUncheckedUpdateManyWithoutProdutoNestedInput
+  itensCompra?: Prisma.CompraItemUncheckedUpdateManyWithoutProdutoNestedInput
 }
 
 export type ProdutoCreateWithoutMovimentacoesEstoqueInput = {
@@ -840,6 +869,7 @@ export type ProdutoCreateWithoutMovimentacoesEstoqueInput = {
   categoria: Prisma.CategoriaCreateNestedOneWithoutProdutosInput
   empresa: Prisma.EmpresaCreateNestedOneWithoutProdutosInput
   lotes?: Prisma.LoteCreateNestedManyWithoutProdutoInput
+  itensCompra?: Prisma.CompraItemCreateNestedManyWithoutProdutoInput
 }
 
 export type ProdutoUncheckedCreateWithoutMovimentacoesEstoqueInput = {
@@ -854,6 +884,7 @@ export type ProdutoUncheckedCreateWithoutMovimentacoesEstoqueInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   lotes?: Prisma.LoteUncheckedCreateNestedManyWithoutProdutoInput
+  itensCompra?: Prisma.CompraItemUncheckedCreateNestedManyWithoutProdutoInput
 }
 
 export type ProdutoCreateOrConnectWithoutMovimentacoesEstoqueInput = {
@@ -884,6 +915,7 @@ export type ProdutoUpdateWithoutMovimentacoesEstoqueInput = {
   categoria?: Prisma.CategoriaUpdateOneRequiredWithoutProdutosNestedInput
   empresa?: Prisma.EmpresaUpdateOneRequiredWithoutProdutosNestedInput
   lotes?: Prisma.LoteUpdateManyWithoutProdutoNestedInput
+  itensCompra?: Prisma.CompraItemUpdateManyWithoutProdutoNestedInput
 }
 
 export type ProdutoUncheckedUpdateWithoutMovimentacoesEstoqueInput = {
@@ -898,6 +930,83 @@ export type ProdutoUncheckedUpdateWithoutMovimentacoesEstoqueInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lotes?: Prisma.LoteUncheckedUpdateManyWithoutProdutoNestedInput
+  itensCompra?: Prisma.CompraItemUncheckedUpdateManyWithoutProdutoNestedInput
+}
+
+export type ProdutoCreateWithoutItensCompraInput = {
+  id?: string
+  nome: string
+  codigoBarras?: string | null
+  precoCompra: runtime.Decimal | runtime.DecimalJsLike | number | string
+  precoVenda: runtime.Decimal | runtime.DecimalJsLike | number | string
+  estoque?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  categoria: Prisma.CategoriaCreateNestedOneWithoutProdutosInput
+  empresa: Prisma.EmpresaCreateNestedOneWithoutProdutosInput
+  lotes?: Prisma.LoteCreateNestedManyWithoutProdutoInput
+  movimentacoesEstoque?: Prisma.MovimentacaoEstoqueCreateNestedManyWithoutProdutoInput
+}
+
+export type ProdutoUncheckedCreateWithoutItensCompraInput = {
+  id?: string
+  nome: string
+  codigoBarras?: string | null
+  precoCompra: runtime.Decimal | runtime.DecimalJsLike | number | string
+  precoVenda: runtime.Decimal | runtime.DecimalJsLike | number | string
+  estoque?: number
+  categoriaId: string
+  empresaId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  lotes?: Prisma.LoteUncheckedCreateNestedManyWithoutProdutoInput
+  movimentacoesEstoque?: Prisma.MovimentacaoEstoqueUncheckedCreateNestedManyWithoutProdutoInput
+}
+
+export type ProdutoCreateOrConnectWithoutItensCompraInput = {
+  where: Prisma.ProdutoWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProdutoCreateWithoutItensCompraInput, Prisma.ProdutoUncheckedCreateWithoutItensCompraInput>
+}
+
+export type ProdutoUpsertWithoutItensCompraInput = {
+  update: Prisma.XOR<Prisma.ProdutoUpdateWithoutItensCompraInput, Prisma.ProdutoUncheckedUpdateWithoutItensCompraInput>
+  create: Prisma.XOR<Prisma.ProdutoCreateWithoutItensCompraInput, Prisma.ProdutoUncheckedCreateWithoutItensCompraInput>
+  where?: Prisma.ProdutoWhereInput
+}
+
+export type ProdutoUpdateToOneWithWhereWithoutItensCompraInput = {
+  where?: Prisma.ProdutoWhereInput
+  data: Prisma.XOR<Prisma.ProdutoUpdateWithoutItensCompraInput, Prisma.ProdutoUncheckedUpdateWithoutItensCompraInput>
+}
+
+export type ProdutoUpdateWithoutItensCompraInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  nome?: Prisma.StringFieldUpdateOperationsInput | string
+  codigoBarras?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  precoCompra?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  precoVenda?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  estoque?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  categoria?: Prisma.CategoriaUpdateOneRequiredWithoutProdutosNestedInput
+  empresa?: Prisma.EmpresaUpdateOneRequiredWithoutProdutosNestedInput
+  lotes?: Prisma.LoteUpdateManyWithoutProdutoNestedInput
+  movimentacoesEstoque?: Prisma.MovimentacaoEstoqueUpdateManyWithoutProdutoNestedInput
+}
+
+export type ProdutoUncheckedUpdateWithoutItensCompraInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  nome?: Prisma.StringFieldUpdateOperationsInput | string
+  codigoBarras?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  precoCompra?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  precoVenda?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  estoque?: Prisma.IntFieldUpdateOperationsInput | number
+  categoriaId?: Prisma.StringFieldUpdateOperationsInput | string
+  empresaId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lotes?: Prisma.LoteUncheckedUpdateManyWithoutProdutoNestedInput
+  movimentacoesEstoque?: Prisma.MovimentacaoEstoqueUncheckedUpdateManyWithoutProdutoNestedInput
 }
 
 export type ProdutoCreateManyEmpresaInput = {
@@ -924,6 +1033,7 @@ export type ProdutoUpdateWithoutEmpresaInput = {
   categoria?: Prisma.CategoriaUpdateOneRequiredWithoutProdutosNestedInput
   lotes?: Prisma.LoteUpdateManyWithoutProdutoNestedInput
   movimentacoesEstoque?: Prisma.MovimentacaoEstoqueUpdateManyWithoutProdutoNestedInput
+  itensCompra?: Prisma.CompraItemUpdateManyWithoutProdutoNestedInput
 }
 
 export type ProdutoUncheckedUpdateWithoutEmpresaInput = {
@@ -938,6 +1048,7 @@ export type ProdutoUncheckedUpdateWithoutEmpresaInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lotes?: Prisma.LoteUncheckedUpdateManyWithoutProdutoNestedInput
   movimentacoesEstoque?: Prisma.MovimentacaoEstoqueUncheckedUpdateManyWithoutProdutoNestedInput
+  itensCompra?: Prisma.CompraItemUncheckedUpdateManyWithoutProdutoNestedInput
 }
 
 export type ProdutoUncheckedUpdateManyWithoutEmpresaInput = {
@@ -976,6 +1087,7 @@ export type ProdutoUpdateWithoutCategoriaInput = {
   empresa?: Prisma.EmpresaUpdateOneRequiredWithoutProdutosNestedInput
   lotes?: Prisma.LoteUpdateManyWithoutProdutoNestedInput
   movimentacoesEstoque?: Prisma.MovimentacaoEstoqueUpdateManyWithoutProdutoNestedInput
+  itensCompra?: Prisma.CompraItemUpdateManyWithoutProdutoNestedInput
 }
 
 export type ProdutoUncheckedUpdateWithoutCategoriaInput = {
@@ -990,6 +1102,7 @@ export type ProdutoUncheckedUpdateWithoutCategoriaInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lotes?: Prisma.LoteUncheckedUpdateManyWithoutProdutoNestedInput
   movimentacoesEstoque?: Prisma.MovimentacaoEstoqueUncheckedUpdateManyWithoutProdutoNestedInput
+  itensCompra?: Prisma.CompraItemUncheckedUpdateManyWithoutProdutoNestedInput
 }
 
 export type ProdutoUncheckedUpdateManyWithoutCategoriaInput = {
@@ -1012,11 +1125,13 @@ export type ProdutoUncheckedUpdateManyWithoutCategoriaInput = {
 export type ProdutoCountOutputType = {
   lotes: number
   movimentacoesEstoque: number
+  itensCompra: number
 }
 
 export type ProdutoCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   lotes?: boolean | ProdutoCountOutputTypeCountLotesArgs
   movimentacoesEstoque?: boolean | ProdutoCountOutputTypeCountMovimentacoesEstoqueArgs
+  itensCompra?: boolean | ProdutoCountOutputTypeCountItensCompraArgs
 }
 
 /**
@@ -1043,6 +1158,13 @@ export type ProdutoCountOutputTypeCountMovimentacoesEstoqueArgs<ExtArgs extends 
   where?: Prisma.MovimentacaoEstoqueWhereInput
 }
 
+/**
+ * ProdutoCountOutputType without action
+ */
+export type ProdutoCountOutputTypeCountItensCompraArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CompraItemWhereInput
+}
+
 
 export type ProdutoSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1059,6 +1181,7 @@ export type ProdutoSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   empresa?: boolean | Prisma.EmpresaDefaultArgs<ExtArgs>
   lotes?: boolean | Prisma.Produto$lotesArgs<ExtArgs>
   movimentacoesEstoque?: boolean | Prisma.Produto$movimentacoesEstoqueArgs<ExtArgs>
+  itensCompra?: boolean | Prisma.Produto$itensCompraArgs<ExtArgs>
   _count?: boolean | Prisma.ProdutoCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["produto"]>
 
@@ -1111,6 +1234,7 @@ export type ProdutoInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   empresa?: boolean | Prisma.EmpresaDefaultArgs<ExtArgs>
   lotes?: boolean | Prisma.Produto$lotesArgs<ExtArgs>
   movimentacoesEstoque?: boolean | Prisma.Produto$movimentacoesEstoqueArgs<ExtArgs>
+  itensCompra?: boolean | Prisma.Produto$itensCompraArgs<ExtArgs>
   _count?: boolean | Prisma.ProdutoCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ProdutoIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1129,6 +1253,7 @@ export type $ProdutoPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     empresa: Prisma.$EmpresaPayload<ExtArgs>
     lotes: Prisma.$LotePayload<ExtArgs>[]
     movimentacoesEstoque: Prisma.$MovimentacaoEstoquePayload<ExtArgs>[]
+    itensCompra: Prisma.$CompraItemPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1539,6 +1664,7 @@ export interface Prisma__ProdutoClient<T, Null = never, ExtArgs extends runtime.
   empresa<T extends Prisma.EmpresaDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.EmpresaDefaultArgs<ExtArgs>>): Prisma.Prisma__EmpresaClient<runtime.Types.Result.GetResult<Prisma.$EmpresaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   lotes<T extends Prisma.Produto$lotesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Produto$lotesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   movimentacoesEstoque<T extends Prisma.Produto$movimentacoesEstoqueArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Produto$movimentacoesEstoqueArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MovimentacaoEstoquePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  itensCompra<T extends Prisma.Produto$itensCompraArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Produto$itensCompraArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CompraItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2024,6 +2150,30 @@ export type Produto$movimentacoesEstoqueArgs<ExtArgs extends runtime.Types.Exten
   take?: number
   skip?: number
   distinct?: Prisma.MovimentacaoEstoqueScalarFieldEnum | Prisma.MovimentacaoEstoqueScalarFieldEnum[]
+}
+
+/**
+ * Produto.itensCompra
+ */
+export type Produto$itensCompraArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CompraItem
+   */
+  select?: Prisma.CompraItemSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CompraItem
+   */
+  omit?: Prisma.CompraItemOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CompraItemInclude<ExtArgs> | null
+  where?: Prisma.CompraItemWhereInput
+  orderBy?: Prisma.CompraItemOrderByWithRelationInput | Prisma.CompraItemOrderByWithRelationInput[]
+  cursor?: Prisma.CompraItemWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CompraItemScalarFieldEnum | Prisma.CompraItemScalarFieldEnum[]
 }
 
 /**

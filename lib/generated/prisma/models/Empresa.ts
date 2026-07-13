@@ -201,6 +201,8 @@ export type EmpresaWhereInput = {
   usuarios?: Prisma.UsuarioListRelationFilter
   produtos?: Prisma.ProdutoListRelationFilter
   movimentacoesEstoque?: Prisma.MovimentacaoEstoqueListRelationFilter
+  fornecedores?: Prisma.FornecedorListRelationFilter
+  compras?: Prisma.CompraListRelationFilter
 }
 
 export type EmpresaOrderByWithRelationInput = {
@@ -214,6 +216,8 @@ export type EmpresaOrderByWithRelationInput = {
   usuarios?: Prisma.UsuarioOrderByRelationAggregateInput
   produtos?: Prisma.ProdutoOrderByRelationAggregateInput
   movimentacoesEstoque?: Prisma.MovimentacaoEstoqueOrderByRelationAggregateInput
+  fornecedores?: Prisma.FornecedorOrderByRelationAggregateInput
+  compras?: Prisma.CompraOrderByRelationAggregateInput
 }
 
 export type EmpresaWhereUniqueInput = Prisma.AtLeast<{
@@ -230,6 +234,8 @@ export type EmpresaWhereUniqueInput = Prisma.AtLeast<{
   usuarios?: Prisma.UsuarioListRelationFilter
   produtos?: Prisma.ProdutoListRelationFilter
   movimentacoesEstoque?: Prisma.MovimentacaoEstoqueListRelationFilter
+  fornecedores?: Prisma.FornecedorListRelationFilter
+  compras?: Prisma.CompraListRelationFilter
 }, "id" | "cnpj">
 
 export type EmpresaOrderByWithAggregationInput = {
@@ -269,6 +275,8 @@ export type EmpresaCreateInput = {
   usuarios?: Prisma.UsuarioCreateNestedManyWithoutEmpresaInput
   produtos?: Prisma.ProdutoCreateNestedManyWithoutEmpresaInput
   movimentacoesEstoque?: Prisma.MovimentacaoEstoqueCreateNestedManyWithoutEmpresaInput
+  fornecedores?: Prisma.FornecedorCreateNestedManyWithoutEmpresaInput
+  compras?: Prisma.CompraCreateNestedManyWithoutEmpresaInput
 }
 
 export type EmpresaUncheckedCreateInput = {
@@ -282,6 +290,8 @@ export type EmpresaUncheckedCreateInput = {
   usuarios?: Prisma.UsuarioUncheckedCreateNestedManyWithoutEmpresaInput
   produtos?: Prisma.ProdutoUncheckedCreateNestedManyWithoutEmpresaInput
   movimentacoesEstoque?: Prisma.MovimentacaoEstoqueUncheckedCreateNestedManyWithoutEmpresaInput
+  fornecedores?: Prisma.FornecedorUncheckedCreateNestedManyWithoutEmpresaInput
+  compras?: Prisma.CompraUncheckedCreateNestedManyWithoutEmpresaInput
 }
 
 export type EmpresaUpdateInput = {
@@ -295,6 +305,8 @@ export type EmpresaUpdateInput = {
   usuarios?: Prisma.UsuarioUpdateManyWithoutEmpresaNestedInput
   produtos?: Prisma.ProdutoUpdateManyWithoutEmpresaNestedInput
   movimentacoesEstoque?: Prisma.MovimentacaoEstoqueUpdateManyWithoutEmpresaNestedInput
+  fornecedores?: Prisma.FornecedorUpdateManyWithoutEmpresaNestedInput
+  compras?: Prisma.CompraUpdateManyWithoutEmpresaNestedInput
 }
 
 export type EmpresaUncheckedUpdateInput = {
@@ -308,6 +320,8 @@ export type EmpresaUncheckedUpdateInput = {
   usuarios?: Prisma.UsuarioUncheckedUpdateManyWithoutEmpresaNestedInput
   produtos?: Prisma.ProdutoUncheckedUpdateManyWithoutEmpresaNestedInput
   movimentacoesEstoque?: Prisma.MovimentacaoEstoqueUncheckedUpdateManyWithoutEmpresaNestedInput
+  fornecedores?: Prisma.FornecedorUncheckedUpdateManyWithoutEmpresaNestedInput
+  compras?: Prisma.CompraUncheckedUpdateManyWithoutEmpresaNestedInput
 }
 
 export type EmpresaCreateManyInput = {
@@ -429,6 +443,34 @@ export type EmpresaUpdateOneRequiredWithoutMovimentacoesEstoqueNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.EmpresaUpdateToOneWithWhereWithoutMovimentacoesEstoqueInput, Prisma.EmpresaUpdateWithoutMovimentacoesEstoqueInput>, Prisma.EmpresaUncheckedUpdateWithoutMovimentacoesEstoqueInput>
 }
 
+export type EmpresaCreateNestedOneWithoutFornecedoresInput = {
+  create?: Prisma.XOR<Prisma.EmpresaCreateWithoutFornecedoresInput, Prisma.EmpresaUncheckedCreateWithoutFornecedoresInput>
+  connectOrCreate?: Prisma.EmpresaCreateOrConnectWithoutFornecedoresInput
+  connect?: Prisma.EmpresaWhereUniqueInput
+}
+
+export type EmpresaUpdateOneRequiredWithoutFornecedoresNestedInput = {
+  create?: Prisma.XOR<Prisma.EmpresaCreateWithoutFornecedoresInput, Prisma.EmpresaUncheckedCreateWithoutFornecedoresInput>
+  connectOrCreate?: Prisma.EmpresaCreateOrConnectWithoutFornecedoresInput
+  upsert?: Prisma.EmpresaUpsertWithoutFornecedoresInput
+  connect?: Prisma.EmpresaWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.EmpresaUpdateToOneWithWhereWithoutFornecedoresInput, Prisma.EmpresaUpdateWithoutFornecedoresInput>, Prisma.EmpresaUncheckedUpdateWithoutFornecedoresInput>
+}
+
+export type EmpresaCreateNestedOneWithoutComprasInput = {
+  create?: Prisma.XOR<Prisma.EmpresaCreateWithoutComprasInput, Prisma.EmpresaUncheckedCreateWithoutComprasInput>
+  connectOrCreate?: Prisma.EmpresaCreateOrConnectWithoutComprasInput
+  connect?: Prisma.EmpresaWhereUniqueInput
+}
+
+export type EmpresaUpdateOneRequiredWithoutComprasNestedInput = {
+  create?: Prisma.XOR<Prisma.EmpresaCreateWithoutComprasInput, Prisma.EmpresaUncheckedCreateWithoutComprasInput>
+  connectOrCreate?: Prisma.EmpresaCreateOrConnectWithoutComprasInput
+  upsert?: Prisma.EmpresaUpsertWithoutComprasInput
+  connect?: Prisma.EmpresaWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.EmpresaUpdateToOneWithWhereWithoutComprasInput, Prisma.EmpresaUpdateWithoutComprasInput>, Prisma.EmpresaUncheckedUpdateWithoutComprasInput>
+}
+
 export type EmpresaCreateWithoutUsuariosInput = {
   id?: string
   nome: string
@@ -439,6 +481,8 @@ export type EmpresaCreateWithoutUsuariosInput = {
   updatedAt?: Date | string
   produtos?: Prisma.ProdutoCreateNestedManyWithoutEmpresaInput
   movimentacoesEstoque?: Prisma.MovimentacaoEstoqueCreateNestedManyWithoutEmpresaInput
+  fornecedores?: Prisma.FornecedorCreateNestedManyWithoutEmpresaInput
+  compras?: Prisma.CompraCreateNestedManyWithoutEmpresaInput
 }
 
 export type EmpresaUncheckedCreateWithoutUsuariosInput = {
@@ -451,6 +495,8 @@ export type EmpresaUncheckedCreateWithoutUsuariosInput = {
   updatedAt?: Date | string
   produtos?: Prisma.ProdutoUncheckedCreateNestedManyWithoutEmpresaInput
   movimentacoesEstoque?: Prisma.MovimentacaoEstoqueUncheckedCreateNestedManyWithoutEmpresaInput
+  fornecedores?: Prisma.FornecedorUncheckedCreateNestedManyWithoutEmpresaInput
+  compras?: Prisma.CompraUncheckedCreateNestedManyWithoutEmpresaInput
 }
 
 export type EmpresaCreateOrConnectWithoutUsuariosInput = {
@@ -479,6 +525,8 @@ export type EmpresaUpdateWithoutUsuariosInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   produtos?: Prisma.ProdutoUpdateManyWithoutEmpresaNestedInput
   movimentacoesEstoque?: Prisma.MovimentacaoEstoqueUpdateManyWithoutEmpresaNestedInput
+  fornecedores?: Prisma.FornecedorUpdateManyWithoutEmpresaNestedInput
+  compras?: Prisma.CompraUpdateManyWithoutEmpresaNestedInput
 }
 
 export type EmpresaUncheckedUpdateWithoutUsuariosInput = {
@@ -491,6 +539,8 @@ export type EmpresaUncheckedUpdateWithoutUsuariosInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   produtos?: Prisma.ProdutoUncheckedUpdateManyWithoutEmpresaNestedInput
   movimentacoesEstoque?: Prisma.MovimentacaoEstoqueUncheckedUpdateManyWithoutEmpresaNestedInput
+  fornecedores?: Prisma.FornecedorUncheckedUpdateManyWithoutEmpresaNestedInput
+  compras?: Prisma.CompraUncheckedUpdateManyWithoutEmpresaNestedInput
 }
 
 export type EmpresaCreateWithoutProdutosInput = {
@@ -503,6 +553,8 @@ export type EmpresaCreateWithoutProdutosInput = {
   updatedAt?: Date | string
   usuarios?: Prisma.UsuarioCreateNestedManyWithoutEmpresaInput
   movimentacoesEstoque?: Prisma.MovimentacaoEstoqueCreateNestedManyWithoutEmpresaInput
+  fornecedores?: Prisma.FornecedorCreateNestedManyWithoutEmpresaInput
+  compras?: Prisma.CompraCreateNestedManyWithoutEmpresaInput
 }
 
 export type EmpresaUncheckedCreateWithoutProdutosInput = {
@@ -515,6 +567,8 @@ export type EmpresaUncheckedCreateWithoutProdutosInput = {
   updatedAt?: Date | string
   usuarios?: Prisma.UsuarioUncheckedCreateNestedManyWithoutEmpresaInput
   movimentacoesEstoque?: Prisma.MovimentacaoEstoqueUncheckedCreateNestedManyWithoutEmpresaInput
+  fornecedores?: Prisma.FornecedorUncheckedCreateNestedManyWithoutEmpresaInput
+  compras?: Prisma.CompraUncheckedCreateNestedManyWithoutEmpresaInput
 }
 
 export type EmpresaCreateOrConnectWithoutProdutosInput = {
@@ -543,6 +597,8 @@ export type EmpresaUpdateWithoutProdutosInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   usuarios?: Prisma.UsuarioUpdateManyWithoutEmpresaNestedInput
   movimentacoesEstoque?: Prisma.MovimentacaoEstoqueUpdateManyWithoutEmpresaNestedInput
+  fornecedores?: Prisma.FornecedorUpdateManyWithoutEmpresaNestedInput
+  compras?: Prisma.CompraUpdateManyWithoutEmpresaNestedInput
 }
 
 export type EmpresaUncheckedUpdateWithoutProdutosInput = {
@@ -555,6 +611,8 @@ export type EmpresaUncheckedUpdateWithoutProdutosInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   usuarios?: Prisma.UsuarioUncheckedUpdateManyWithoutEmpresaNestedInput
   movimentacoesEstoque?: Prisma.MovimentacaoEstoqueUncheckedUpdateManyWithoutEmpresaNestedInput
+  fornecedores?: Prisma.FornecedorUncheckedUpdateManyWithoutEmpresaNestedInput
+  compras?: Prisma.CompraUncheckedUpdateManyWithoutEmpresaNestedInput
 }
 
 export type EmpresaCreateWithoutMovimentacoesEstoqueInput = {
@@ -567,6 +625,8 @@ export type EmpresaCreateWithoutMovimentacoesEstoqueInput = {
   updatedAt?: Date | string
   usuarios?: Prisma.UsuarioCreateNestedManyWithoutEmpresaInput
   produtos?: Prisma.ProdutoCreateNestedManyWithoutEmpresaInput
+  fornecedores?: Prisma.FornecedorCreateNestedManyWithoutEmpresaInput
+  compras?: Prisma.CompraCreateNestedManyWithoutEmpresaInput
 }
 
 export type EmpresaUncheckedCreateWithoutMovimentacoesEstoqueInput = {
@@ -579,6 +639,8 @@ export type EmpresaUncheckedCreateWithoutMovimentacoesEstoqueInput = {
   updatedAt?: Date | string
   usuarios?: Prisma.UsuarioUncheckedCreateNestedManyWithoutEmpresaInput
   produtos?: Prisma.ProdutoUncheckedCreateNestedManyWithoutEmpresaInput
+  fornecedores?: Prisma.FornecedorUncheckedCreateNestedManyWithoutEmpresaInput
+  compras?: Prisma.CompraUncheckedCreateNestedManyWithoutEmpresaInput
 }
 
 export type EmpresaCreateOrConnectWithoutMovimentacoesEstoqueInput = {
@@ -607,6 +669,8 @@ export type EmpresaUpdateWithoutMovimentacoesEstoqueInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   usuarios?: Prisma.UsuarioUpdateManyWithoutEmpresaNestedInput
   produtos?: Prisma.ProdutoUpdateManyWithoutEmpresaNestedInput
+  fornecedores?: Prisma.FornecedorUpdateManyWithoutEmpresaNestedInput
+  compras?: Prisma.CompraUpdateManyWithoutEmpresaNestedInput
 }
 
 export type EmpresaUncheckedUpdateWithoutMovimentacoesEstoqueInput = {
@@ -619,6 +683,152 @@ export type EmpresaUncheckedUpdateWithoutMovimentacoesEstoqueInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   usuarios?: Prisma.UsuarioUncheckedUpdateManyWithoutEmpresaNestedInput
   produtos?: Prisma.ProdutoUncheckedUpdateManyWithoutEmpresaNestedInput
+  fornecedores?: Prisma.FornecedorUncheckedUpdateManyWithoutEmpresaNestedInput
+  compras?: Prisma.CompraUncheckedUpdateManyWithoutEmpresaNestedInput
+}
+
+export type EmpresaCreateWithoutFornecedoresInput = {
+  id?: string
+  nome: string
+  cnpj: string
+  telefone?: string | null
+  email?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  usuarios?: Prisma.UsuarioCreateNestedManyWithoutEmpresaInput
+  produtos?: Prisma.ProdutoCreateNestedManyWithoutEmpresaInput
+  movimentacoesEstoque?: Prisma.MovimentacaoEstoqueCreateNestedManyWithoutEmpresaInput
+  compras?: Prisma.CompraCreateNestedManyWithoutEmpresaInput
+}
+
+export type EmpresaUncheckedCreateWithoutFornecedoresInput = {
+  id?: string
+  nome: string
+  cnpj: string
+  telefone?: string | null
+  email?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  usuarios?: Prisma.UsuarioUncheckedCreateNestedManyWithoutEmpresaInput
+  produtos?: Prisma.ProdutoUncheckedCreateNestedManyWithoutEmpresaInput
+  movimentacoesEstoque?: Prisma.MovimentacaoEstoqueUncheckedCreateNestedManyWithoutEmpresaInput
+  compras?: Prisma.CompraUncheckedCreateNestedManyWithoutEmpresaInput
+}
+
+export type EmpresaCreateOrConnectWithoutFornecedoresInput = {
+  where: Prisma.EmpresaWhereUniqueInput
+  create: Prisma.XOR<Prisma.EmpresaCreateWithoutFornecedoresInput, Prisma.EmpresaUncheckedCreateWithoutFornecedoresInput>
+}
+
+export type EmpresaUpsertWithoutFornecedoresInput = {
+  update: Prisma.XOR<Prisma.EmpresaUpdateWithoutFornecedoresInput, Prisma.EmpresaUncheckedUpdateWithoutFornecedoresInput>
+  create: Prisma.XOR<Prisma.EmpresaCreateWithoutFornecedoresInput, Prisma.EmpresaUncheckedCreateWithoutFornecedoresInput>
+  where?: Prisma.EmpresaWhereInput
+}
+
+export type EmpresaUpdateToOneWithWhereWithoutFornecedoresInput = {
+  where?: Prisma.EmpresaWhereInput
+  data: Prisma.XOR<Prisma.EmpresaUpdateWithoutFornecedoresInput, Prisma.EmpresaUncheckedUpdateWithoutFornecedoresInput>
+}
+
+export type EmpresaUpdateWithoutFornecedoresInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  nome?: Prisma.StringFieldUpdateOperationsInput | string
+  cnpj?: Prisma.StringFieldUpdateOperationsInput | string
+  telefone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  usuarios?: Prisma.UsuarioUpdateManyWithoutEmpresaNestedInput
+  produtos?: Prisma.ProdutoUpdateManyWithoutEmpresaNestedInput
+  movimentacoesEstoque?: Prisma.MovimentacaoEstoqueUpdateManyWithoutEmpresaNestedInput
+  compras?: Prisma.CompraUpdateManyWithoutEmpresaNestedInput
+}
+
+export type EmpresaUncheckedUpdateWithoutFornecedoresInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  nome?: Prisma.StringFieldUpdateOperationsInput | string
+  cnpj?: Prisma.StringFieldUpdateOperationsInput | string
+  telefone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  usuarios?: Prisma.UsuarioUncheckedUpdateManyWithoutEmpresaNestedInput
+  produtos?: Prisma.ProdutoUncheckedUpdateManyWithoutEmpresaNestedInput
+  movimentacoesEstoque?: Prisma.MovimentacaoEstoqueUncheckedUpdateManyWithoutEmpresaNestedInput
+  compras?: Prisma.CompraUncheckedUpdateManyWithoutEmpresaNestedInput
+}
+
+export type EmpresaCreateWithoutComprasInput = {
+  id?: string
+  nome: string
+  cnpj: string
+  telefone?: string | null
+  email?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  usuarios?: Prisma.UsuarioCreateNestedManyWithoutEmpresaInput
+  produtos?: Prisma.ProdutoCreateNestedManyWithoutEmpresaInput
+  movimentacoesEstoque?: Prisma.MovimentacaoEstoqueCreateNestedManyWithoutEmpresaInput
+  fornecedores?: Prisma.FornecedorCreateNestedManyWithoutEmpresaInput
+}
+
+export type EmpresaUncheckedCreateWithoutComprasInput = {
+  id?: string
+  nome: string
+  cnpj: string
+  telefone?: string | null
+  email?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  usuarios?: Prisma.UsuarioUncheckedCreateNestedManyWithoutEmpresaInput
+  produtos?: Prisma.ProdutoUncheckedCreateNestedManyWithoutEmpresaInput
+  movimentacoesEstoque?: Prisma.MovimentacaoEstoqueUncheckedCreateNestedManyWithoutEmpresaInput
+  fornecedores?: Prisma.FornecedorUncheckedCreateNestedManyWithoutEmpresaInput
+}
+
+export type EmpresaCreateOrConnectWithoutComprasInput = {
+  where: Prisma.EmpresaWhereUniqueInput
+  create: Prisma.XOR<Prisma.EmpresaCreateWithoutComprasInput, Prisma.EmpresaUncheckedCreateWithoutComprasInput>
+}
+
+export type EmpresaUpsertWithoutComprasInput = {
+  update: Prisma.XOR<Prisma.EmpresaUpdateWithoutComprasInput, Prisma.EmpresaUncheckedUpdateWithoutComprasInput>
+  create: Prisma.XOR<Prisma.EmpresaCreateWithoutComprasInput, Prisma.EmpresaUncheckedCreateWithoutComprasInput>
+  where?: Prisma.EmpresaWhereInput
+}
+
+export type EmpresaUpdateToOneWithWhereWithoutComprasInput = {
+  where?: Prisma.EmpresaWhereInput
+  data: Prisma.XOR<Prisma.EmpresaUpdateWithoutComprasInput, Prisma.EmpresaUncheckedUpdateWithoutComprasInput>
+}
+
+export type EmpresaUpdateWithoutComprasInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  nome?: Prisma.StringFieldUpdateOperationsInput | string
+  cnpj?: Prisma.StringFieldUpdateOperationsInput | string
+  telefone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  usuarios?: Prisma.UsuarioUpdateManyWithoutEmpresaNestedInput
+  produtos?: Prisma.ProdutoUpdateManyWithoutEmpresaNestedInput
+  movimentacoesEstoque?: Prisma.MovimentacaoEstoqueUpdateManyWithoutEmpresaNestedInput
+  fornecedores?: Prisma.FornecedorUpdateManyWithoutEmpresaNestedInput
+}
+
+export type EmpresaUncheckedUpdateWithoutComprasInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  nome?: Prisma.StringFieldUpdateOperationsInput | string
+  cnpj?: Prisma.StringFieldUpdateOperationsInput | string
+  telefone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  usuarios?: Prisma.UsuarioUncheckedUpdateManyWithoutEmpresaNestedInput
+  produtos?: Prisma.ProdutoUncheckedUpdateManyWithoutEmpresaNestedInput
+  movimentacoesEstoque?: Prisma.MovimentacaoEstoqueUncheckedUpdateManyWithoutEmpresaNestedInput
+  fornecedores?: Prisma.FornecedorUncheckedUpdateManyWithoutEmpresaNestedInput
 }
 
 
@@ -630,12 +840,16 @@ export type EmpresaCountOutputType = {
   usuarios: number
   produtos: number
   movimentacoesEstoque: number
+  fornecedores: number
+  compras: number
 }
 
 export type EmpresaCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   usuarios?: boolean | EmpresaCountOutputTypeCountUsuariosArgs
   produtos?: boolean | EmpresaCountOutputTypeCountProdutosArgs
   movimentacoesEstoque?: boolean | EmpresaCountOutputTypeCountMovimentacoesEstoqueArgs
+  fornecedores?: boolean | EmpresaCountOutputTypeCountFornecedoresArgs
+  compras?: boolean | EmpresaCountOutputTypeCountComprasArgs
 }
 
 /**
@@ -669,6 +883,20 @@ export type EmpresaCountOutputTypeCountMovimentacoesEstoqueArgs<ExtArgs extends 
   where?: Prisma.MovimentacaoEstoqueWhereInput
 }
 
+/**
+ * EmpresaCountOutputType without action
+ */
+export type EmpresaCountOutputTypeCountFornecedoresArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.FornecedorWhereInput
+}
+
+/**
+ * EmpresaCountOutputType without action
+ */
+export type EmpresaCountOutputTypeCountComprasArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CompraWhereInput
+}
+
 
 export type EmpresaSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -681,6 +909,8 @@ export type EmpresaSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   usuarios?: boolean | Prisma.Empresa$usuariosArgs<ExtArgs>
   produtos?: boolean | Prisma.Empresa$produtosArgs<ExtArgs>
   movimentacoesEstoque?: boolean | Prisma.Empresa$movimentacoesEstoqueArgs<ExtArgs>
+  fornecedores?: boolean | Prisma.Empresa$fornecedoresArgs<ExtArgs>
+  compras?: boolean | Prisma.Empresa$comprasArgs<ExtArgs>
   _count?: boolean | Prisma.EmpresaCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["empresa"]>
 
@@ -719,6 +949,8 @@ export type EmpresaInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   usuarios?: boolean | Prisma.Empresa$usuariosArgs<ExtArgs>
   produtos?: boolean | Prisma.Empresa$produtosArgs<ExtArgs>
   movimentacoesEstoque?: boolean | Prisma.Empresa$movimentacoesEstoqueArgs<ExtArgs>
+  fornecedores?: boolean | Prisma.Empresa$fornecedoresArgs<ExtArgs>
+  compras?: boolean | Prisma.Empresa$comprasArgs<ExtArgs>
   _count?: boolean | Prisma.EmpresaCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type EmpresaIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -730,6 +962,8 @@ export type $EmpresaPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     usuarios: Prisma.$UsuarioPayload<ExtArgs>[]
     produtos: Prisma.$ProdutoPayload<ExtArgs>[]
     movimentacoesEstoque: Prisma.$MovimentacaoEstoquePayload<ExtArgs>[]
+    fornecedores: Prisma.$FornecedorPayload<ExtArgs>[]
+    compras: Prisma.$CompraPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1136,6 +1370,8 @@ export interface Prisma__EmpresaClient<T, Null = never, ExtArgs extends runtime.
   usuarios<T extends Prisma.Empresa$usuariosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Empresa$usuariosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   produtos<T extends Prisma.Empresa$produtosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Empresa$produtosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProdutoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   movimentacoesEstoque<T extends Prisma.Empresa$movimentacoesEstoqueArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Empresa$movimentacoesEstoqueArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MovimentacaoEstoquePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  fornecedores<T extends Prisma.Empresa$fornecedoresArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Empresa$fornecedoresArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FornecedorPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  compras<T extends Prisma.Empresa$comprasArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Empresa$comprasArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CompraPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1634,6 +1870,54 @@ export type Empresa$movimentacoesEstoqueArgs<ExtArgs extends runtime.Types.Exten
   take?: number
   skip?: number
   distinct?: Prisma.MovimentacaoEstoqueScalarFieldEnum | Prisma.MovimentacaoEstoqueScalarFieldEnum[]
+}
+
+/**
+ * Empresa.fornecedores
+ */
+export type Empresa$fornecedoresArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Fornecedor
+   */
+  select?: Prisma.FornecedorSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Fornecedor
+   */
+  omit?: Prisma.FornecedorOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FornecedorInclude<ExtArgs> | null
+  where?: Prisma.FornecedorWhereInput
+  orderBy?: Prisma.FornecedorOrderByWithRelationInput | Prisma.FornecedorOrderByWithRelationInput[]
+  cursor?: Prisma.FornecedorWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.FornecedorScalarFieldEnum | Prisma.FornecedorScalarFieldEnum[]
+}
+
+/**
+ * Empresa.compras
+ */
+export type Empresa$comprasArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Compra
+   */
+  select?: Prisma.CompraSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Compra
+   */
+  omit?: Prisma.CompraOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CompraInclude<ExtArgs> | null
+  where?: Prisma.CompraWhereInput
+  orderBy?: Prisma.CompraOrderByWithRelationInput | Prisma.CompraOrderByWithRelationInput[]
+  cursor?: Prisma.CompraWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CompraScalarFieldEnum | Prisma.CompraScalarFieldEnum[]
 }
 
 /**

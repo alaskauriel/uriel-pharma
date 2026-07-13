@@ -10,6 +10,7 @@ import {
   ShoppingCart,
   Truck,
   Users,
+  Building2,
 } from "lucide-react";
 
 const itensMenu = [
@@ -32,6 +33,11 @@ const itensMenu = [
     nome: "Clientes",
     href: "/dashboard/clientes",
     icone: Users,
+  },
+  {
+    nome: "Fornecedores",
+    href: "/dashboard/fornecedores",
+    icone: Building2,
   },
   {
     nome: "Compras",

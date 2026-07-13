@@ -71,3 +71,28 @@ export type Lote = Prisma.LoteModel
  * 
  */
 export type MovimentacaoEstoque = Prisma.MovimentacaoEstoqueModel
+/**
+ * Model Fornecedor
+ * 
+ */
+export type Fornecedor = Prisma.FornecedorModel
+/**
+ * Model Compra
+ * 
+ */
+export type Compra = Prisma.CompraModel
+/**
+ * Model CompraItem
+ * 
+ */
+export type CompraItem = Prisma.CompraItemModel
+/**
+ * Model RecebimentoCompra
+ * 
+ */
+export type RecebimentoCompra = Prisma.RecebimentoCompraModel
+/**
+ * Model RecebimentoCompraItem
+ * 
+ */
+export type RecebimentoCompraItem = Prisma.RecebimentoCompraItemModel

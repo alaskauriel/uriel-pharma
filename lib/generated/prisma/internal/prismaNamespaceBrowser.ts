@@ -56,7 +56,12 @@ export const ModelName = {
   Categoria: 'Categoria',
   Produto: 'Produto',
   Lote: 'Lote',
-  MovimentacaoEstoque: 'MovimentacaoEstoque'
+  MovimentacaoEstoque: 'MovimentacaoEstoque',
+  Fornecedor: 'Fornecedor',
+  Compra: 'Compra',
+  CompraItem: 'CompraItem',
+  RecebimentoCompra: 'RecebimentoCompra',
+  RecebimentoCompraItem: 'RecebimentoCompraItem'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -157,6 +162,75 @@ export const MovimentacaoEstoqueScalarFieldEnum = {
 } as const
 
 export type MovimentacaoEstoqueScalarFieldEnum = (typeof MovimentacaoEstoqueScalarFieldEnum)[keyof typeof MovimentacaoEstoqueScalarFieldEnum]
+
+
+export const FornecedorScalarFieldEnum = {
+  id: 'id',
+  razaoSocial: 'razaoSocial',
+  nomeFantasia: 'nomeFantasia',
+  cnpj: 'cnpj',
+  telefone: 'telefone',
+  email: 'email',
+  contato: 'contato',
+  observacoes: 'observacoes',
+  ativo: 'ativo',
+  empresaId: 'empresaId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type FornecedorScalarFieldEnum = (typeof FornecedorScalarFieldEnum)[keyof typeof FornecedorScalarFieldEnum]
+
+
+export const CompraScalarFieldEnum = {
+  id: 'id',
+  numero: 'numero',
+  status: 'status',
+  observacoes: 'observacoes',
+  dataPrevista: 'dataPrevista',
+  empresaId: 'empresaId',
+  fornecedorId: 'fornecedorId',
+  usuarioId: 'usuarioId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CompraScalarFieldEnum = (typeof CompraScalarFieldEnum)[keyof typeof CompraScalarFieldEnum]
+
+
+export const CompraItemScalarFieldEnum = {
+  id: 'id',
+  quantidade: 'quantidade',
+  quantidadeRecebida: 'quantidadeRecebida',
+  precoUnitario: 'precoUnitario',
+  compraId: 'compraId',
+  produtoId: 'produtoId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CompraItemScalarFieldEnum = (typeof CompraItemScalarFieldEnum)[keyof typeof CompraItemScalarFieldEnum]
+
+
+export const RecebimentoCompraScalarFieldEnum = {
+  id: 'id',
+  compraId: 'compraId',
+  usuarioId: 'usuarioId',
+  createdAt: 'createdAt'
+} as const
+
+export type RecebimentoCompraScalarFieldEnum = (typeof RecebimentoCompraScalarFieldEnum)[keyof typeof RecebimentoCompraScalarFieldEnum]
+
+
+export const RecebimentoCompraItemScalarFieldEnum = {
+  id: 'id',
+  quantidade: 'quantidade',
+  recebimentoId: 'recebimentoId',
+  compraItemId: 'compraItemId',
+  loteId: 'loteId'
+} as const
+
+export type RecebimentoCompraItemScalarFieldEnum = (typeof RecebimentoCompraItemScalarFieldEnum)[keyof typeof RecebimentoCompraItemScalarFieldEnum]
 
 
 export const SortOrder = {

@@ -41,3 +41,13 @@ export const OrigemMovimentacaoEstoque = {
 } as const
 
 export type OrigemMovimentacaoEstoque = (typeof OrigemMovimentacaoEstoque)[keyof typeof OrigemMovimentacaoEstoque]
+
+
+export const StatusCompra = {
+  ABERTA: 'ABERTA',
+  PARCIAL: 'PARCIAL',
+  RECEBIDA: 'RECEBIDA',
+  CANCELADA: 'CANCELADA'
+} as const
+
+export type StatusCompra = (typeof StatusCompra)[keyof typeof StatusCompra]

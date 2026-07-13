@@ -19,6 +19,8 @@ model Empresa {
   usuarios             Usuario[]
   produtos             Produto[]
   movimentacoesEstoque MovimentacaoEstoque[]
+  fornecedores           Fornecedor[]
+  compras                Compra[]
 }
 
 enum PerfilUsuario {
@@ -40,6 +42,8 @@ model Usuario {
   empresa   Empresa @relation(fields: [empresaId], references: [id])
 
   movimentacoesEstoque MovimentacaoEstoque[]
+  comprasCriadas         Compra[]
+  recebimentosCompra     RecebimentoCompra[]
 
   createdAt DateTime  @default(now())
   updatedAt DateTime  @updatedAt
@@ -74,6 +78,7 @@ model Produto {
 
   lotes                Lote[]
   movimentacoesEstoque MovimentacaoEstoque[]
+  itensCompra           CompraItem[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -90,6 +95,7 @@ model Lote {
   produto   Produto @relation(fields: [produtoId], references: [id], onDelete: Cascade)
 
   movimentacoesEstoque MovimentacaoEstoque[]
+  recebimentosCompra    RecebimentoCompraItem[]
 
   createdAt DateTime @default(now())
 
@@ -144,4 +150,116 @@ model MovimentacaoEstoque {
   @@index([produtoId, createdAt])
   @@index([loteId, createdAt])
   @@index([usuarioId, createdAt])
+}
+
+
+enum StatusCompra {
+  ABERTA
+  PARCIAL
+  RECEBIDA
+  CANCELADA
+}
+
+model Fornecedor {
+  id          String   @id @default(cuid())
+  razaoSocial String
+  nomeFantasia String?
+  cnpj        String
+  telefone    String?
+  email       String?
+  contato     String?
+  observacoes String?
+  ativo       Boolean  @default(true)
+
+  empresaId String
+  empresa   Empresa @relation(fields: [empresaId], references: [id], onDelete: Cascade)
+
+  compras Compra[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([empresaId, cnpj])
+  @@index([empresaId, razaoSocial])
+}
+
+model Compra {
+  id     String @id @default(cuid())
+  numero Int    @default(autoincrement()) @unique
+  status StatusCompra @default(ABERTA)
+  observacoes String?
+  dataPrevista DateTime?
+
+  empresaId String
+  empresa   Empresa @relation(fields: [empresaId], references: [id], onDelete: Cascade)
+
+  fornecedorId String
+  fornecedor   Fornecedor @relation(fields: [fornecedorId], references: [id], onDelete: Restrict)
+
+  usuarioId String
+  usuario   Usuario @relation(fields: [usuarioId], references: [id], onDelete: Restrict)
+
+  itens         CompraItem[]
+  recebimentos  RecebimentoCompra[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([empresaId, status, createdAt])
+  @@index([fornecedorId])
+}
+
+model CompraItem {
+  id                 String  @id @default(cuid())
+  quantidade         Int
+  quantidadeRecebida Int     @default(0)
+  precoUnitario      Decimal
+
+  compraId String
+  compra   Compra @relation(fields: [compraId], references: [id], onDelete: Cascade)
+
+  produtoId String
+  produto   Produto @relation(fields: [produtoId], references: [id], onDelete: Restrict)
+
+  recebimentos RecebimentoCompraItem[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([compraId, produtoId])
+  @@index([produtoId])
+}
+
+model RecebimentoCompra {
+  id String @id @default(cuid())
+
+  compraId String
+  compra   Compra @relation(fields: [compraId], references: [id], onDelete: Cascade)
+
+  usuarioId String
+  usuario   Usuario @relation(fields: [usuarioId], references: [id], onDelete: Restrict)
+
+  itens RecebimentoCompraItem[]
+
+  createdAt DateTime @default(now())
+
+  @@index([compraId, createdAt])
+}
+
+model RecebimentoCompraItem {
+  id         String @id @default(cuid())
+  quantidade Int
+
+  recebimentoId String
+  recebimento   RecebimentoCompra @relation(fields: [recebimentoId], references: [id], onDelete: Cascade)
+
+  compraItemId String
+  compraItem   CompraItem @relation(fields: [compraItemId], references: [id], onDelete: Restrict)
+
+  loteId String?
+  lote   Lote? @relation(fields: [loteId], references: [id], onDelete: SetNull)
+
+  @@index([recebimentoId])
+  @@index([compraItemId])
+  @@index([loteId])
 }
